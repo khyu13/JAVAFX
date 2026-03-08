@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.pruebafx.controller.DashboardController"
+            stylesheets="@../css/app.css">
+
+    <!-- BARRA SUPERIOR -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                <image><Image url="@../images/logoJora.png"/></image>
+            </ImageView>
+            <Label text="Reserva Pistas" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" styleClass="topbar-user"/>
+            <Button text="⚙ Admin" styleClass="btn-outline"
+                    onAction="#handleAdmin"/>
+        </HBox>
+    </top>
+
+    <!-- MENÚ LATERAL -->
+    <left>
+        <VBox styleClass="sidebar" spacing="5">
+            <Button styleClass="sidebar-btn, sidebar-btn-active" onAction="#handleInicio">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-home.png"/></image>
+                        </ImageView>
+                        <Label text="Inicio" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handlePistas">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-courts.png"/></image>
+                        </ImageView>
+                        <Label text="Pistas" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleMisReservas">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-reservations.png"/></image>
+                        </ImageView>
+                        <Label text="Mis reservas" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleFavoritos">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-favorites.png"/></image>
+                        </ImageView>
+                        <Label text="Favoritos" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleAjustes">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-settings.png"/></image>
+                        </ImageView>
+                        <Label text="Ajustes" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox styleClass="main-content" spacing="20">
+
+                <!-- BUSCADOR -->
+                <HBox styleClass="search-bar" alignment="CENTER_LEFT" spacing="10">
+                    <TextField fx:id="searchField"
+                               promptText="🔍  Buscar por pista o deporte"
+                               styleClass="search-input" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <Label text="¿Dónde quieres jugar hoy?" styleClass="section-title"/>
+
+                <!-- FILTROS -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <DatePicker fx:id="filterDate" promptText="Fecha"
+                                styleClass="filter-combo"/>
+                    <ComboBox fx:id="filterSport" promptText="Deporte"
+                              styleClass="filter-combo"/>
+                    <Button text="🔍 BUSCAR" styleClass="btn-primary"
+                            onAction="#handleSearch"/>
+                </HBox>
+
+                <!-- PISTAS POPULARES -->
+                <Label text="Pistas Populares" styleClass="section-title"/>
+
+                <FlowPane fx:id="courtsContainer" hgap="20" vgap="20"
+                          alignment="TOP_LEFT"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

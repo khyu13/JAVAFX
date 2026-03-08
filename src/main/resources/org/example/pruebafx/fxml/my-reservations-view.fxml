@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.pruebafx.controller.MyReservationController"
+            stylesheets="@../css/app.css">
+
+    <!-- TOPBAR -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                <image><Image url="@../images/logoJora.png"/></image>
+            </ImageView>
+            <Label text="Reserva Pistas" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" styleClass="topbar-user"/>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" spacing="5">
+            <Button styleClass="sidebar-btn" onAction="#handleInicio">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-home.png"/></image>
+                        </ImageView>
+                        <Label text="Inicio" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handlePistas">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-courts.png"/></image>
+                        </ImageView>
+                        <Label text="Pistas" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn, sidebar-btn-active" onAction="#handleMisReservas">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-reservations.png"/></image>
+                        </ImageView>
+                        <Label text="Mis reservas" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleFavoritos">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-favorites.png"/></image>
+                        </ImageView>
+                        <Label text="Favoritos" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleAjustes">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-settings.png"/></image>
+                        </ImageView>
+                        <Label text="Ajustes" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox styleClass="main-content" spacing="20">
+
+            <Label text="Mis Reservas" styleClass="section-title"/>
+
+            <!-- TABS PRÓXIMAS / PASADAS -->
+            <HBox spacing="10">
+                <Button fx:id="btnProximas" text="PRÓXIMAS"
+                        styleClass="tab-btn-active"
+                        onAction="#handleProximas"/>
+                <Button fx:id="btnPasadas" text="PASADAS"
+                        styleClass="tab-btn"
+                        onAction="#handlePasadas"/>
+            </HBox>
+
+            <!-- LISTA DE RESERVAS -->
+            <ScrollPane fitToWidth="true" styleClass="main-scroll" VBox.vgrow="ALWAYS">
+                <VBox fx:id="reservationsContainer" spacing="12"/>
+            </ScrollPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

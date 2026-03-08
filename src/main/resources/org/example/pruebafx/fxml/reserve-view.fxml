@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.pruebafx.controller.ReserveController"
+            stylesheets="@../css/app.css">
+
+    <!-- TOPBAR -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                <image><Image url="@../images/logoJora.png"/></image>
+            </ImageView>
+            <Label text="Reserva Pistas" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" styleClass="topbar-user"/>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" spacing="5">
+            <Button styleClass="sidebar-btn" onAction="#handleInicio">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-home.png"/></image>
+                        </ImageView>
+                        <Label text="Inicio" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn, sidebar-btn-active" onAction="#handlePistas">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-courts.png"/></image>
+                        </ImageView>
+                        <Label text="Pistas" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleMisReservas">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-reservations.png"/></image>
+                        </ImageView>
+                        <Label text="Mis reservas" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleFavoritos">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-favorites.png"/></image>
+                        </ImageView>
+                        <Label text="Favoritos" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleAjustes">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-settings.png"/></image>
+                        </ImageView>
+                        <Label text="Ajustes" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- CONTENIDO -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox styleClass="main-content" spacing="24">
+
+                <!-- INFO PISTA -->
+                <VBox styleClass="card" spacing="8">
+                    <Label text="Reservar Pista" styleClass="section-title"/>
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <ImageView fx:id="courtImage"
+                                   fitWidth="180" fitHeight="110"
+                                   preserveRatio="false"/>
+                        <VBox spacing="6">
+                            <Label fx:id="courtName"  styleClass="court-name"/>
+                            <Label fx:id="courtSport" styleClass="court-address"/>
+                            <Label fx:id="courtPrice" styleClass="court-price"/>
+                            <Label fx:id="courtAddr"  styleClass="court-address"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- SELECTOR FECHA -->
+                <VBox styleClass="card" spacing="12">
+                    <Label text="Selecciona una fecha" styleClass="section-title"/>
+                    <DatePicker fx:id="datePicker" styleClass="filter-combo"
+                                onAction="#handleDateSelected"/>
+                </VBox>
+
+                <!-- HORARIOS -->
+                <VBox styleClass="card" spacing="12">
+                    <Label text="Horarios disponibles" styleClass="section-title"/>
+                    <FlowPane fx:id="timeSlotsContainer"
+                              hgap="10" vgap="10"/>
+                </VBox>
+
+                <!-- RESUMEN Y CONFIRMAR -->
+                <VBox styleClass="card" spacing="10">
+                    <Label fx:id="summaryLabel" styleClass="court-address"/>
+                    <Button fx:id="confirmBtn" text="CONFIRMAR RESERVA"
+                            styleClass="btn-primary" disable="true"
+                            onAction="#handleConfirm"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

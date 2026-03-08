@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.pruebafx.controller.SettingsController"
+            stylesheets="@../css/app.css">
+
+    <!-- TOPBAR -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                <image><Image url="@../images/logoJora.png"/></image>
+            </ImageView>
+            <Label text="Reserva Pistas" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" styleClass="topbar-user"/>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" spacing="5">
+            <Button styleClass="sidebar-btn" onAction="#handleInicio">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-home.png"/></image>
+                        </ImageView>
+                        <Label text="Inicio" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handlePistas">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-courts.png"/></image>
+                        </ImageView>
+                        <Label text="Pistas" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleMisReservas">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-reservations.png"/></image>
+                        </ImageView>
+                        <Label text="Mis reservas" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn" onAction="#handleFavoritos">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-favorites.png"/></image>
+                        </ImageView>
+                        <Label text="Favoritos" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button styleClass="sidebar-btn, sidebar-btn-active" onAction="#handleAjustes">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true">
+                            <image><Image url="@../images/icon-settings.png"/></image>
+                        </ImageView>
+                        <Label text="Ajustes" styleClass="sidebar-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox styleClass="main-content" spacing="20">
+            <Label text="Ajustes" styleClass="section-title"/>
+
+            <ScrollPane fitToWidth="true" styleClass="main-scroll" VBox.vgrow="ALWAYS">
+                <VBox spacing="12">
+
+                    <!-- MÉTODOS DE PAGO -->
+                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                        <ImageView fitWidth="32" fitHeight="32" preserveRatio="true">
+                            <image><Image url="@../images/icon-payment.png"/></image>
+                        </ImageView>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label text="Métodos de pago" styleClass="settings-title"/>
+                            <Label text="Gestiona tus tarjetas y métodos de pago"
+                                   styleClass="settings-subtitle"/>
+                        </VBox>
+                        <Button text="EDITAR" styleClass="btn-primary"
+                                onAction="#handlePayment"/>
+                    </HBox>
+
+                    <!-- NOTIFICACIONES -->
+                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                        <ImageView fitWidth="32" fitHeight="32" preserveRatio="true">
+                            <image><Image url="@../images/icon-notification.png"/></image>
+                        </ImageView>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label text="Notificaciones" styleClass="settings-title"/>
+                            <Label text="Configura tus preferencias de notificaciones"
+                                   styleClass="settings-subtitle"/>
+                        </VBox>
+                        <Button text="AJUSTAR" styleClass="btn-outline"
+                                onAction="#handleNotifications"/>
+                    </HBox>
+
+                    <!-- PERFIL -->
+                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                        <ImageView fitWidth="32" fitHeight="32" preserveRatio="true">
+                            <image><Image url="@../images/icon-profile.png"/></image>
+                        </ImageView>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label text="Perfil" styleClass="settings-title"/>
+                            <Label fx:id="profileEmail" styleClass="settings-subtitle"/>
+                        </VBox>
+                        <Button text="ADMINISTRAR" styleClass="btn-outline"
+                                onAction="#handleProfile"/>
+                    </HBox>
+
+                    <!-- UBICACIÓN -->
+                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                        <ImageView fitWidth="32" fitHeight="32" preserveRatio="true">
+                            <image><Image url="@../images/icon-location.png"/></image>
+                        </ImageView>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label text="Ubicación y privacidad" styleClass="settings-title"/>
+                            <Label text="Gestiona tu dirección y configuración de privacidad"
+                                   styleClass="settings-subtitle"/>
+                        </VBox>
+                        <Button text="AJUSTAR" styleClass="btn-outline"
+                                onAction="#handleLocation"/>
+                    </HBox>
+
+                    <!-- RECORDATORIOS -->
+                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                        <ImageView fitWidth="32" fitHeight="32" preserveRatio="true">
+                            <image><Image url="@../images/icon-reminder.png"/></image>
+                        </ImageView>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label text="Recordatorios" styleClass="settings-title"/>
+                            <Label text="Configura recordatorios para tus reservas"
+                                   styleClass="settings-subtitle"/>
+                        </VBox>
+                        <Button text="AJUSTAR" styleClass="btn-outline"
+                                onAction="#handleReminders"/>
+                    </HBox>
+
+                    <!-- CERRAR SESIÓN -->
+                    <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                        <VBox HBox.hgrow="ALWAYS"/>
+                        <Button text="CERRAR SESIÓN" styleClass="btn-cancel"
+                                onAction="#handleLogout"/>
+                    </HBox>
+
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+</BorderPane>

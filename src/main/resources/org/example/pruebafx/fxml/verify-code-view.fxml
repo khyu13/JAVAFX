@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.pruebafx.controller.ForgotPasswordController"
+           stylesheets="@../css/app.css"
+           styleClass="login-bg">
+
+    <VBox styleClass="login-card" spacing="16" alignment="CENTER">
+
+        <ImageView fitHeight="70" fitWidth="70" preserveRatio="true">
+            <image><Image url="@../images/logoJora.png"/></image>
+        </ImageView>
+
+        <Label text="Introduce el código" styleClass="card-title"/>
+        <Label fx:id="infoLabel"
+               text="Hemos enviado un código a tu contacto"
+               styleClass="court-address"/>
+
+        <HBox styleClass="input-box" alignment="CENTER_LEFT" spacing="10">
+            <TextField fx:id="codeField"
+                       promptText="Código de verificación"
+                       styleClass="input-clean" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <Button text="Continuar" styleClass="btn-primary"
+                onAction="#handleVerifyCode"/>
+
+        <Hyperlink text="← Atrás" styleClass="link"
+                   onAction="#handleBack"/>
+
+    </VBox>
+
+</StackPane>

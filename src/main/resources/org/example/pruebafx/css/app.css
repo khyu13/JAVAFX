@@ -1,0 +1,362 @@
+/* ===== COLORES Y VARIABLES ===== */
+.root {
+    -fx-background-color: #f0f2f5;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== BARRA SUPERIOR ===== */
+.topbar {
+    -fx-background-color: #ffffff;
+    -fx-padding: 12 20 12 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+
+.topbar-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a2e;
+}
+
+.btn-guest {
+    -fx-background-color: transparent;
+    -fx-border-color: #555;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 6 16 6 16;
+    -fx-cursor: hand;
+}
+
+.btn-guest:hover {
+    -fx-background-color: #eeeeee;
+}
+
+/* ===== CONTENEDOR LOGIN ===== */
+.login-container {
+    -fx-padding: 60 40 60 40;
+}
+
+.login-card {
+    -fx-max-width: 340;
+    -fx-min-width: 340;
+}
+
+.input-box {
+    -fx-max-width: 280;
+    -fx-min-width: 280;
+}
+
+.btn-primary {
+    -fx-max-width: 280;
+    -fx-min-width: 280;
+}
+
+.btn-secondary {
+    -fx-max-width: 280;
+    -fx-min-width: 280;
+}
+.btn-secondary {
+    -fx-background-color: #00b4a0;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-padding: 12 30 12 30;
+    -fx-cursor: hand;
+    -fx-max-width: 280;
+    -fx-min-width: 280;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #009688;
+}
+
+.login-card {
+    -fx-background-color: #e8e8e8;
+    -fx-background-radius: 20;
+    -fx-padding: 35 40 35 40;
+    -fx-max-width: 340;
+    -fx-min-width: 340;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 16, 0, 0, 4);
+}
+
+/* ===== TARJETAS ===== */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 12, 0, 0, 4);
+    -fx-padding: 30 35 30 35;
+    -fx-min-width: 280;
+}
+
+.card-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a2e;
+    -fx-padding: 0 0 10 0;
+}
+
+/* ===== SEPARADOR "o" ===== */
+.separator-text {
+    -fx-font-size: 18px;
+    -fx-text-fill: #888888;
+    -fx-font-weight: bold;
+}
+
+/* ===== CAMPOS DE TEXTO ===== */
+.input-field {
+    -fx-background-color: #f5f5f5;
+    -fx-background-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 13px;
+    -fx-pref-width: 240;
+}
+
+.input-field:focused {
+    -fx-border-color: #00b4a0;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0,180,160,0.2), 6, 0, 0, 0);
+}
+
+/* ===== BOTÓN PRINCIPAL ===== */
+.btn-primary {
+    -fx-background-color: #00b4a0;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 30 10 30;
+    -fx-cursor: hand;
+    -fx-pref-width: 240;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #009688;
+    -fx-effect: dropshadow(gaussian, rgba(0,150,136,0.4), 8, 0, 0, 2);
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #00796b;
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+/* ===== HYPERLINK ===== */
+.hyperlink {
+    -fx-text-fill: #00b4a0;
+    -fx-font-size: 12px;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #009688;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20 10 20 10;
+    -fx-min-width: 180;
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cccccc;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 16 12 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-pref-width: 160;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: white;
+}
+
+.sidebar-btn-active {
+    -fx-background-color: #00b4a0;
+    -fx-text-fill: white;
+}
+
+/* ===== CONTENIDO ===== */
+.main-scroll { -fx-background-color: transparent; }
+.main-content { -fx-padding: 30; }
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a2e;
+}
+
+/* ===== BUSCADOR ===== */
+.search-input {
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #e0e0e0;
+    -fx-padding: 10 16 10 16;
+    -fx-font-size: 13px;
+}
+
+/* ===== TARJETAS PISTAS ===== */
+.court-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);
+    -fx-padding: 0 0 12 0;
+    -fx-cursor: hand;
+}
+
+.court-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,180,160,0.3), 14, 0, 0, 4);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.court-name    { -fx-font-weight: bold; -fx-font-size: 14px; }
+.court-price   { -fx-text-fill: #00b4a0; -fx-font-weight: bold; }
+.court-address { -fx-text-fill: #888; -fx-font-size: 11px; -fx-padding: 0 8 0 8; }
+
+/* ===== BADGES ===== */
+.badge {
+    -fx-background-radius: 4;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.badge-green  { -fx-background-color: #4caf50; }
+.badge-red    { -fx-background-color: #f44336; }
+.badge-orange { -fx-background-color: #ff9800; }
+
+/* ===== HORARIOS ===== */
+.slot-free {
+    -fx-background-color: #e8f5e9;
+    -fx-border-color: #4caf50;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #2e7d32;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+}
+
+.slot-free:hover {
+    -fx-background-color: #4caf50;
+    -fx-text-fill: white;
+}
+
+.slot-selected {
+    -fx-background-color: #00b4a0;
+    -fx-text-fill: white;
+    -fx-border-color: #009688;
+}
+
+.slot-taken {
+    -fx-background-color: #ffebee;
+    -fx-border-color: #ef9a9a;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #c62828;
+    -fx-padding: 8 16 8 16;
+}
+
+/* ===== MIS RESERVAS ===== */
+.reservation-row {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);
+}
+
+.tab-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: #00b4a0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #00b4a0;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+
+.tab-btn-active {
+    -fx-background-color: #00b4a0;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+
+.btn-modify {
+    -fx-background-color: #00b4a0;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.btn-modify:hover { -fx-background-color: #009688; }
+
+.btn-cancel {
+    -fx-background-color: #f44336;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.btn-cancel:hover { -fx-background-color: #c62828; }
+
+/* ===== FAVORITOS ===== */
+.btn-fav {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-padding: 2 6 2 6;
+}
+
+.btn-fav:hover {
+    -fx-scale-x: 1.2;
+    -fx-scale-y: 1.2;
+}
+
+/* ===== AJUSTES ===== */
+.settings-row {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 16 20 16 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 8, 0, 0, 2);
+}
+
+.settings-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a2e;
+}
+
+.settings-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #888888;
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: #00b4a0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #00b4a0;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #00b4a0;
+    -fx-text-fill: white;
+}

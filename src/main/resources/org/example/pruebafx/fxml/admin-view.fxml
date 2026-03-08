@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.pruebafx.controller.AdminController"
+            stylesheets="@../css/app.css">
+
+    <!-- TOPBAR -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                <image><Image url="@../images/logoJora.png"/></image>
+            </ImageView>
+            <Label text="Reserva Pistas - Admin" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Volver al inicio" styleClass="btn-outline"
+                    onAction="#handleBack"/>
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox styleClass="main-content" spacing="20">
+
+            <Label text="Panel de Administración" styleClass="section-title"/>
+
+            <!-- TABS -->
+            <HBox spacing="10">
+                <Button fx:id="btnPistas" text="GESTIONAR PISTAS"
+                        styleClass="tab-btn-active" onAction="#handleTabPistas"/>
+                <Button fx:id="btnDeportes" text="GESTIONAR DEPORTES"
+                        styleClass="tab-btn" onAction="#handleTabDeportes"/>
+            </HBox>
+
+            <!-- PANEL PISTAS -->
+            <VBox fx:id="panelPistas" spacing="16">
+
+                <!-- FORMULARIO AÑADIR/EDITAR PISTA -->
+                <VBox styleClass="card" spacing="12">
+                    <Label fx:id="formTitle" text="Nueva Pista" styleClass="card-title"/>
+                    <HBox spacing="12">
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <TextField fx:id="courtNameField"
+                                       promptText="Nombre de la pista"
+                                       styleClass="input-field"/>
+                            <TextField fx:id="courtAddressField"
+                                       promptText="Dirección"
+                                       styleClass="input-field"/>
+                            <TextField fx:id="courtPriceField"
+                                       promptText="Precio por hora (€)"
+                                       styleClass="input-field"/>
+                        </VBox>
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <ComboBox fx:id="courtSportField"
+                                      promptText="Deporte"
+                                      styleClass="filter-combo"
+                                      maxWidth="Infinity"/>
+                            <ComboBox fx:id="courtStatusField"
+                                      promptText="Estado"
+                                      styleClass="filter-combo"
+                                      maxWidth="Infinity"/>
+                            <ComboBox fx:id="courtImageField"
+                                      promptText="Seleccionar imagen"
+                                      styleClass="filter-combo"
+                                      maxWidth="Infinity"
+                                      onAction="#handleImageSelected"/>
+                            <ImageView fx:id="imagePreview"
+                                       fitWidth="200" fitHeight="120"
+                                       preserveRatio="false"
+                                       style="-fx-background-radius: 8;"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="10">
+                        <Button fx:id="saveCourtBtn" text="GUARDAR PISTA"
+                                styleClass="btn-primary" onAction="#handleSaveCourt"/>
+                        <Button text="LIMPIAR" styleClass="btn-outline"
+                                onAction="#handleClearForm"/>
+                    </HBox>
+                </VBox>
+
+                <!-- LISTA DE PISTAS -->
+                <Label text="Pistas existentes" styleClass="section-title"/>
+                <ScrollPane fitToWidth="true" styleClass="main-scroll">
+                    <VBox fx:id="courtsAdminContainer" spacing="10"/>
+                </ScrollPane>
+
+            </VBox>
+
+            <!-- PANEL DEPORTES -->
+            <VBox fx:id="panelDeportes" spacing="16" visible="false" managed="false">
+                <VBox styleClass="card" spacing="12">
+                    <Label text="Añadir Deporte" styleClass="card-title"/>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <TextField fx:id="sportNameField"
+                                   promptText="Nombre del deporte"
+                                   styleClass="input-field"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button text="AÑADIR" styleClass="btn-primary"
+                                onAction="#handleAddSport"/>
+                    </HBox>
+                </VBox>
+
+                <Label text="Deportes existentes" styleClass="section-title"/>
+                <VBox fx:id="sportsContainer" spacing="8"/>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

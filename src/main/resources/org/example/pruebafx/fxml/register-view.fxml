@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.pruebafx.controller.LoginController"
+           stylesheets="@../css/app.css"
+           styleClass="login-bg">
+
+    <VBox styleClass="login-card" spacing="16" alignment="CENTER">
+
+        <Label text="Registrarse" styleClass="card-title"/>
+
+        <HBox styleClass="input-box" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                <image><Image url="@../images/icon-profile.png"/></image>
+            </ImageView>
+            <TextField fx:id="regName" promptText="Nombre y apellido"
+                       styleClass="input-clean" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox styleClass="input-box" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                <image><Image url="@../images/icon-phone.png"/></image>
+            </ImageView>
+            <TextField fx:id="regPhone" promptText="Teléfono"
+                       styleClass="input-clean" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox styleClass="input-box" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                <image><Image url="@../images/icon-email.png"/></image>
+            </ImageView>
+            <TextField fx:id="regEmail" promptText="Correo"
+                       styleClass="input-clean" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox styleClass="input-box" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                <image><Image url="@../images/icon-lock.png"/></image>
+            </ImageView>
+            <PasswordField fx:id="regPass" promptText="Contraseña"
+                           styleClass="input-clean" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox styleClass="input-box" alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                <image><Image url="@../images/icon-lock.png"/></image>
+            </ImageView>
+            <PasswordField fx:id="regPassConfirm" promptText="Confirma tu contraseña"
+                           styleClass="input-clean" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <Button text="INICIAR" styleClass="btn-primary"
+                onAction="#handleRegister"/>
+
+        <Hyperlink text="← Volver al login" styleClass="link"
+                   onAction="#handleBackToLogin"/>
+
+    </VBox>
+
+</StackPane>
