@@ -6,15 +6,16 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
+import org.example.pruebafx.dao.ReservationDAO;
 import org.example.pruebafx.model.Court;
 import org.example.pruebafx.model.Reservation;
-import org.example.pruebafx.dao.CourtDAO;
 import org.example.pruebafx.service.ReservationService;
-import org.example.pruebafx.util.InMemoryStore;
 import org.example.pruebafx.util.SceneManager;
+import org.example.pruebafx.util.SessionManager;
 
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class ReserveController implements Initializable {
@@ -33,15 +34,18 @@ public class ReserveController implements Initializable {
     private Court court;
     private String selectedTime = null;
 
-    private final CourtDAO courtDAO = new CourtDAO();
     private final ReservationService reservationService = new ReservationService();
+    private final ReservationDAO reservationDAO = new ReservationDAO();
+
+    private static final List<String> TIME_SLOTS = List.of(
+            "09:00", "10:00", "11:00", "12:00",
+            "16:00", "17:00", "18:00", "19:00"
+    );
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
-        court = InMemoryStore.getSelectedCourt();
-
-        userLabel.setText(InMemoryStore.getCurrentUser());
+        court = SessionManager.getSelectedCourt();
+        userLabel.setText(SessionManager.getCurrentUserName());
 
         courtName.setText(court.getName());
         courtSport.setText(court.getSport());
@@ -49,12 +53,9 @@ public class ReserveController implements Initializable {
         courtAddr.setText(court.getAddress());
 
         try {
-            courtImage.setImage(new Image(
-                    getClass().getResourceAsStream(
-                            "/org/example/pruebafx/images/" + court.getImageFile()
-                    )
-            ));
-        } catch (Exception e) { }
+            courtImage.setImage(new Image(getClass().getResourceAsStream(
+                    "/org/example/pruebafx/images/" + court.getImageFile())));
+        } catch (Exception e) { /* sin imagen */ }
 
         datePicker.setDayCellFactory(picker -> new DateCell() {
             @Override
@@ -67,7 +68,6 @@ public class ReserveController implements Initializable {
 
     @FXML
     private void handleDateSelected() {
-
         LocalDate date = datePicker.getValue();
         if (date == null) return;
 
@@ -76,11 +76,9 @@ public class ReserveController implements Initializable {
         summaryLabel.setText("");
         timeSlotsContainer.getChildren().clear();
 
-        for (String slot : InMemoryStore.getTimeSlots()) {
-
+        for (String slot : TIME_SLOTS) {
             Button btn = new Button(slot);
-
-            boolean taken = InMemoryStore.isTimeSlotTaken(court, date, slot);
+            boolean taken = reservationDAO.isTimeSlotTaken(court, date, slot);
 
             if (taken) {
                 btn.getStyleClass().add("slot-taken");
@@ -89,81 +87,70 @@ public class ReserveController implements Initializable {
                 btn.getStyleClass().add("slot-free");
                 btn.setOnAction(e -> selectTimeSlot(btn, slot));
             }
-
             timeSlotsContainer.getChildren().add(btn);
         }
     }
 
     private void selectTimeSlot(Button btn, String slot) {
-
         timeSlotsContainer.getChildren().forEach(
-                n -> n.getStyleClass().remove("slot-selected")
-        );
-
+                n -> n.getStyleClass().remove("slot-selected"));
         btn.getStyleClass().add("slot-selected");
-
         selectedTime = slot;
-
-        summaryLabel.setText(
-                "Reserva: " + court.getName() +
-                        " · " + datePicker.getValue() +
-                        " · " + slot +
-                        " · " + court.getPricePerHour() + "€"
-        );
-
+        summaryLabel.setText("Reserva: " + court.getName() +
+                " · " + datePicker.getValue() +
+                " · " + slot +
+                " · " + court.getPricePerHour() + "€");
         confirmBtn.setDisable(false);
     }
 
+
     @FXML
     private void handleConfirm() {
-
         try {
+            Reservation reservationToModify = SessionManager.getReservationToModify();
 
-            Court courtFromDB = courtDAO.findByName(court.getName());
-
-            if (courtFromDB == null) {
-
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error");
-                alert.setHeaderText(null);
-                alert.setContentText("La pista no existe en la BD.");
-                alert.showAndWait();
-                return;
+            if (reservationToModify != null) {
+                // MODIFICAR reserva existente
+                reservationService.modifyReservation(
+                        reservationToModify,
+                        datePicker.getValue(),
+                        selectedTime
+                );
+                SessionManager.setReservationToModify(null);
+                showAlert(Alert.AlertType.INFORMATION, "¡Reserva modificada!",
+                        "Tu reserva ha sido actualizada correctamente.");
+            } else {
+                // NUEVA reserva
+                reservationService.makeReservation(
+                        SessionManager.getLoggedUser(),
+                        court,
+                        datePicker.getValue(),
+                        selectedTime
+                );
+                showAlert(Alert.AlertType.INFORMATION, "¡Reserva confirmada!",
+                        "Has reservado " + court.getName() +
+                                " el " + datePicker.getValue() +
+                                " a las " + selectedTime + ".\n" +
+                                "Total: " + court.getPricePerHour() + "€");
             }
-
-            Reservation r = reservationService.makeReservation(
-                    InMemoryStore.getLoggedUser(),
-                    courtFromDB,
-                    datePicker.getValue(),
-                    selectedTime
-            );
-
-            InMemoryStore.addReservation(r);
-
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("¡Reserva confirmada!");
-            alert.setHeaderText(null);
-            alert.setContentText(
-                    "Has reservado " + courtFromDB.getName() +
-                            " el " + datePicker.getValue() +
-                            " a las " + selectedTime +
-                            "\nTotal: " + courtFromDB.getPricePerHour() + "€"
-            );
-
-            alert.showAndWait();
 
             SceneManager.navigateTo("dashboard-view.fxml");
 
-        } catch (Exception e) {
-
+        } catch (IllegalArgumentException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error al hacer la reserva");
+            alert.setTitle("Error");
             alert.setHeaderText(null);
-            alert.setContentText("Error: " + e.getMessage());
+            alert.setContentText(e.getMessage());
             alert.showAndWait();
-
-            e.printStackTrace();
         }
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String msg) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(msg);
+        alert.showAndWait();
     }
 
     @FXML private void handleInicio()      { SceneManager.navigateTo("dashboard-view.fxml"); }

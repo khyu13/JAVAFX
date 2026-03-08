@@ -18,7 +18,7 @@
             <Label text="Reserva Pistas" styleClass="topbar-title"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="userLabel" styleClass="topbar-user"/>
-            <Button text="⚙ Admin" styleClass="btn-outline"
+            <Button fx:id="btnAdmin" text=" Admin" styleClass="btn-outline"
                     onAction="#handleAdmin"/>
         </HBox>
     </top>

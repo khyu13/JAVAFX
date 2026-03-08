@@ -9,9 +9,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import org.example.pruebafx.model.Court;
 import org.example.pruebafx.model.Sport;
-import org.example.pruebafx.dao.CourtDAO;
-import org.example.pruebafx.dao.SportDAO;
-import org.example.pruebafx.util.InMemoryStore;
+import org.example.pruebafx.service.AdminService;
 import org.example.pruebafx.util.SceneManager;
 
 import java.net.URL;
@@ -25,7 +23,6 @@ public class AdminController implements Initializable {
     @FXML private VBox panelPistas;
     @FXML private VBox panelDeportes;
 
-    // Formulario pista
     @FXML private Label formTitle;
     @FXML private TextField courtNameField;
     @FXML private TextField courtAddressField;
@@ -37,28 +34,21 @@ public class AdminController implements Initializable {
     @FXML private Button saveCourtBtn;
     @FXML private VBox courtsAdminContainer;
 
-    // Formulario deporte
     @FXML private TextField sportNameField;
     @FXML private VBox sportsContainer;
 
-    // Para saber si estamos editando
     private Court editingCourt = null;
-
-    // DAOs
-    private final CourtDAO courtDAO = new CourtDAO();
-    private final SportDAO sportDAO = new SportDAO();
+    private final AdminService adminService = new AdminService();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // Rellenar combo deportes
-        courtSportField.getItems().addAll(InMemoryStore.getSports());
+        adminService.getAllSports().stream()
+                .map(Sport::getName)
+                .forEach(courtSportField.getItems()::add);
 
-        // Rellenar combo estados
         courtStatusField.getItems().addAll(
-                "DISPONIBLE", "NO DISPONIBLE", "EN MANTENIMIENTO"
-        );
+                "DISPONIBLE", "NO DISPONIBLE", "EN MANTENIMIENTO");
 
-        // Rellenar combo imágenes
         List<String> imageNames = List.of(
                 "padel1.jpg","padel2.jpg","padel3.jpg","padel4.jpg",
                 "tenis1.jpg","tenis2.jpg","tenis3.jpg","tenis4.jpg",
@@ -74,31 +64,23 @@ public class AdminController implements Initializable {
         loadSports();
     }
 
-    // ===== TABS =====
-    @FXML
-    private void handleTabPistas() {
-        panelPistas.setVisible(true);
-        panelPistas.setManaged(true);
-        panelDeportes.setVisible(false);
-        panelDeportes.setManaged(false);
+    @FXML private void handleTabPistas() {
+        panelPistas.setVisible(true);   panelPistas.setManaged(true);
+        panelDeportes.setVisible(false); panelDeportes.setManaged(false);
         btnPistas.getStyleClass().setAll("tab-btn-active");
         btnDeportes.getStyleClass().setAll("tab-btn");
     }
 
-    @FXML
-    private void handleTabDeportes() {
-        panelDeportes.setVisible(true);
-        panelDeportes.setManaged(true);
-        panelPistas.setVisible(false);
-        panelPistas.setManaged(false);
+    @FXML private void handleTabDeportes() {
+        panelDeportes.setVisible(true);  panelDeportes.setManaged(true);
+        panelPistas.setVisible(false);   panelPistas.setManaged(false);
         btnDeportes.getStyleClass().setAll("tab-btn-active");
         btnPistas.getStyleClass().setAll("tab-btn");
     }
 
-    // ===== PISTAS =====
     private void loadCourtsAdmin() {
         courtsAdminContainer.getChildren().clear();
-        for (Court court : InMemoryStore.getCourts()) {
+        for (Court court : adminService.getAllCourts()) {
             courtsAdminContainer.getChildren().add(createAdminCourtRow(court));
         }
     }
@@ -108,31 +90,23 @@ public class AdminController implements Initializable {
         row.getStyleClass().add("reservation-row");
         row.setAlignment(Pos.CENTER_LEFT);
 
-        // Imagen
         ImageView img = new ImageView();
-        img.setFitWidth(80);
-        img.setFitHeight(50);
-        img.setPreserveRatio(false);
+        img.setFitWidth(80); img.setFitHeight(50);
         try {
             img.setImage(new Image(getClass().getResourceAsStream(
-                    "/org/example/pruebafx/images/" + court.getImageFile()
-            )));
+                    "/org/example/pruebafx/images/" + court.getImageFile())));
         } catch (Exception e) { /* sin imagen */ }
 
-        // Info
         VBox info = new VBox(4);
         HBox.setHgrow(info, Priority.ALWAYS);
         Label name   = new Label(court.getName());
         name.getStyleClass().add("court-name");
-        Label sport  = new Label(court.getSport() + " · " +
-                court.getPricePerHour() + "€/h");
+        Label sport  = new Label(court.getSport() + " · " + court.getPricePerHour() + "€/h");
         sport.getStyleClass().add("court-address");
         Label status = new Label(court.getStatus());
-        status.getStyleClass().add("badge");
-        status.getStyleClass().add(getBadgeStyle(court.getStatus()));
+        status.getStyleClass().addAll("badge", getBadgeStyle(court.getStatus()));
         info.getChildren().addAll(name, sport, status);
 
-        // Botones
         Button edit = new Button("EDITAR");
         edit.getStyleClass().add("btn-modify");
         edit.setOnAction(e -> fillFormForEdit(court));
@@ -158,23 +132,16 @@ public class AdminController implements Initializable {
         saveCourtBtn.setText("ACTUALIZAR PISTA");
     }
 
-    @FXML
-    private void handleImageSelected() {
+    @FXML private void handleImageSelected() {
         String selected = courtImageField.getValue();
         if (selected == null) return;
         try {
-            imagePreview.setImage(new Image(
-                    getClass().getResourceAsStream(
-                            "/org/example/pruebafx/images/" + selected
-                    )
-            ));
-        } catch (Exception e) {
-            imagePreview.setImage(null);
-        }
+            imagePreview.setImage(new Image(getClass().getResourceAsStream(
+                    "/org/example/pruebafx/images/" + selected)));
+        } catch (Exception e) { imagePreview.setImage(null); }
     }
 
-    @FXML
-    private void handleSaveCourt() {
+    @FXML private void handleSaveCourt() {
         String name     = courtNameField.getText();
         String address  = courtAddressField.getText();
         String priceStr = courtPriceField.getText();
@@ -193,58 +160,53 @@ public class AdminController implements Initializable {
         try {
             price = Double.parseDouble(priceStr);
         } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.ERROR, "Error",
-                    "El precio debe ser un número válido.");
+            showAlert(Alert.AlertType.ERROR, "Error", "El precio debe ser un número.");
             return;
         }
 
-        // ✅ OBTENER SPORT DESDE LA BD
-        Sport sport = sportDAO.findByName(sportName);
-        if (sport == null) {
-            showAlert(Alert.AlertType.ERROR, "Error",
-                    "El deporte no existe en la BD.");
-            return;
+        try {
+            if (editingCourt != null) {
+                Sport sport = adminService.getAllSports().stream()
+                        .filter(s -> s.getName().equals(sportName))
+                        .findFirst().orElse(null);
+                editingCourt.setName(name);
+                editingCourt.setAddress(address);
+                editingCourt.setPricePerHour(price);
+                editingCourt.setSport(sport);
+                editingCourt.setStatus(status);
+                editingCourt.setImageFile(image == null ? "default.jpg" : image);
+                adminService.updateCourt(editingCourt);
+                showAlert(Alert.AlertType.INFORMATION, "Actualizado", "Pista actualizada.");
+            } else {
+                adminService.addCourt(name,
+                        adminService.getAllSports().stream()
+                                .filter(s -> s.getName().equals(sportName))
+                                .findFirst().orElse(null),
+                        price, address, status,
+                        image == null ? "default.jpg" : image);
+                showAlert(Alert.AlertType.INFORMATION, "Guardado", "Pista añadida.");
+            }
+            handleClearForm();
+            loadCourtsAdmin();
+        } catch (IllegalArgumentException e) {
+            showAlert(Alert.AlertType.ERROR, "Error", e.getMessage());
         }
-
-        if (editingCourt != null) {
-            editingCourt.setName(name);
-            editingCourt.setAddress(address);
-            editingCourt.setPricePerHour(price);
-            editingCourt.setSport(sport);
-            editingCourt.setStatus(status);
-            editingCourt.setImageFile(image == null ? "default.jpg" : image);
-            showAlert(Alert.AlertType.INFORMATION, "Actualizado",
-                    "Pista actualizada correctamente.");
-        } else {
-            // Crear nueva pista
-            Court newCourt = new Court(name, sport, price,
-                    address, status,
-                    image == null ? "default.jpg" : image);
-            InMemoryStore.addCourt(newCourt);
-            showAlert(Alert.AlertType.INFORMATION, "Guardado",
-                    "Pista añadida correctamente.");
-        }
-
-        handleClearForm();
-        loadCourtsAdmin();
     }
 
     private void handleDeleteCourt(Court court) {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Eliminar pista");
         confirm.setHeaderText(null);
-        confirm.setContentText("¿Seguro que quieres eliminar " +
-                court.getName() + "?");
+        confirm.setContentText("¿Seguro que quieres eliminar " + court.getName() + "?");
         confirm.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                InMemoryStore.removeCourt(court);
+                adminService.deleteCourt(court);
                 loadCourtsAdmin();
             }
         });
     }
 
-    @FXML
-    private void handleClearForm() {
+    @FXML private void handleClearForm() {
         editingCourt = null;
         formTitle.setText("Nueva Pista");
         courtNameField.clear();
@@ -257,42 +219,45 @@ public class AdminController implements Initializable {
         saveCourtBtn.setText("GUARDAR PISTA");
     }
 
-    // ===== DEPORTES =====
     private void loadSports() {
         sportsContainer.getChildren().clear();
-        for (String sport : InMemoryStore.getSports()) {
+        for (Sport sport : adminService.getAllSports()) {
             HBox row = new HBox(16);
             row.getStyleClass().add("reservation-row");
             row.setAlignment(Pos.CENTER_LEFT);
-
-            Label name = new Label(sport);
+            Label name = new Label(sport.getName());
             name.getStyleClass().add("court-name");
             HBox.setHgrow(name, Priority.ALWAYS);
-
             Button delete = new Button("ELIMINAR");
             delete.getStyleClass().add("btn-cancel");
             delete.setOnAction(e -> {
-                InMemoryStore.removeSport(sport);
+                adminService.deleteSport(sport);
                 loadSports();
+                courtSportField.getItems().setAll(
+                        adminService.getAllSports().stream()
+                                .map(Sport::getName).toList());
             });
-
             row.getChildren().addAll(name, delete);
             sportsContainer.getChildren().add(row);
         }
     }
 
-    @FXML
-    private void handleAddSport() {
+    @FXML private void handleAddSport() {
         String sport = sportNameField.getText().trim();
         if (sport.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Campo vacío",
-                    "Escribe el nombre del deporte.");
+            showAlert(Alert.AlertType.WARNING, "Campo vacío", "Escribe el nombre del deporte.");
             return;
         }
-        InMemoryStore.addSport(sport);
-        sportNameField.clear();
-        loadSports();
-        courtSportField.getItems().setAll(InMemoryStore.getSports());
+        try {
+            adminService.addSport(sport);
+            sportNameField.clear();
+            loadSports();
+            courtSportField.getItems().setAll(
+                    adminService.getAllSports().stream()
+                            .map(Sport::getName).toList());
+        } catch (IllegalArgumentException e) {
+            showAlert(Alert.AlertType.ERROR, "Error", e.getMessage());
+        }
     }
 
     private String getBadgeStyle(String status) {
@@ -311,8 +276,5 @@ public class AdminController implements Initializable {
         alert.showAndWait();
     }
 
-    @FXML
-    private void handleBack() {
-        SceneManager.navigateTo("dashboard-view.fxml");
-    }
+    @FXML private void handleBack() { SceneManager.navigateTo("dashboard-view.fxml"); }
 }

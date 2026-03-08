@@ -1,15 +1,22 @@
 package org.example.pruebafx.service;
 
 import org.example.pruebafx.dao.CourtDAO;
+import org.example.pruebafx.dao.ReservationDAO;
 import org.example.pruebafx.dao.SportDAO;
+import org.example.pruebafx.dao.UserDAO;
 import org.example.pruebafx.model.Court;
+import org.example.pruebafx.model.Reservation;
 import org.example.pruebafx.model.Sport;
+import org.example.pruebafx.model.User;
+
 import java.util.List;
 
 public class AdminService {
 
     private final CourtDAO courtDAO = new CourtDAO();
     private final SportDAO sportDAO = new SportDAO();
+    private final UserDAO userDAO = new UserDAO();
+    private final ReservationDAO reservationDAO = new ReservationDAO();
 
     // ===== DEPORTES =====
     public Sport addSport(String name) {
@@ -51,7 +58,7 @@ public class AdminService {
     }
 
     public void deleteCourt(Court court) {
-        courtDAO.delete(court);
+        courtDAO.deleteWithDependencies(court);
     }
 
     public List<Court> getAllCourts() {

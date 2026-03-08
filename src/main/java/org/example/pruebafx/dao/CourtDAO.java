@@ -49,23 +49,33 @@ public class CourtDAO {
         }
     }
 
-    public void delete(Court court) {
-
+    public void deleteWithDependencies(Court court) {
         Transaction tx = null;
-
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-
             tx = session.beginTransaction();
 
-            session.remove(session.merge(court));
+            // 1. Eliminar reservas de esa pista
+            session.createMutationQuery(
+                            "DELETE FROM Reservation r WHERE r.court.id = :courtId")
+                    .setParameter("courtId", court.getId())
+                    .executeUpdate();
+
+            // 2. Eliminar de favoritos (SQL nativo)
+            session.createNativeQuery(
+                            "DELETE FROM user_favorites WHERE court_id = :courtId")
+                    .setParameter("courtId", court.getId())
+                    .executeUpdate();
+
+            // 3. Eliminar la pista
+            Court managed = session.get(Court.class, court.getId());
+            if (managed != null) {
+                session.remove(managed);
+            }
 
             tx.commit();
-
         } catch (Exception e) {
-
             if (tx != null) tx.rollback();
-
-            throw e;
+            e.printStackTrace();
         }
     }
 
@@ -91,4 +101,13 @@ public class CourtDAO {
                     .uniqueResult();
         }
     }
+
+    public List<String> findAllSportNames() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.createQuery(
+                            "SELECT DISTINCT c.sport.name FROM Court c ORDER BY c.sport.name", String.class)
+                    .list();
+        }
+    }
+
 }

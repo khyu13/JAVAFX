@@ -3,8 +3,8 @@ package org.example.pruebafx.controller;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import org.example.pruebafx.util.InMemoryStore;
 import org.example.pruebafx.util.SceneManager;
+import org.example.pruebafx.util.SessionManager;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -16,39 +16,17 @@ public class SettingsController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        userLabel.setText(InMemoryStore.getCurrentUser());
-        profileEmail.setText(InMemoryStore.getCurrentUser());
+        userLabel.setText(SessionManager.getCurrentUserName());
+        if (SessionManager.getLoggedUser() != null) {
+            profileEmail.setText(SessionManager.getLoggedUser().getEmail());
+        }
     }
 
-    @FXML
-    private void handlePayment() {
-        showInfo("Métodos de pago",
-                "Aquí podrás gestionar tus tarjetas y métodos de pago.");
-    }
-
-    @FXML
-    private void handleNotifications() {
-        showInfo("Notificaciones",
-                "Aquí podrás configurar tus preferencias de notificaciones.");
-    }
-
-    @FXML
-    private void handleProfile() {
-        showInfo("Perfil",
-                "Aquí podrás administrar tu perfil y datos personales.");
-    }
-
-    @FXML
-    private void handleLocation() {
-        showInfo("Ubicación y privacidad",
-                "Aquí podrás gestionar tu dirección y privacidad.");
-    }
-
-    @FXML
-    private void handleReminders() {
-        showInfo("Recordatorios",
-                "Aquí podrás configurar recordatorios para tus reservas.");
-    }
+    @FXML private void handlePayment()       { showInfo("Métodos de pago", "Aquí podrás gestionar tus tarjetas."); }
+    @FXML private void handleNotifications() { showInfo("Notificaciones", "Aquí podrás configurar notificaciones."); }
+    @FXML private void handleProfile()       { showInfo("Perfil", "Aquí podrás administrar tu perfil."); }
+    @FXML private void handleLocation()      { showInfo("Ubicación", "Aquí podrás gestionar tu dirección."); }
+    @FXML private void handleReminders()     { showInfo("Recordatorios", "Aquí podrás configurar recordatorios."); }
 
     @FXML
     private void handleLogout() {
@@ -58,8 +36,7 @@ public class SettingsController implements Initializable {
         confirm.setContentText("¿Seguro que quieres cerrar sesión?");
         confirm.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
-                InMemoryStore.setCurrentUser("Usuario");
-                InMemoryStore.setLoggedUser(null);
+                SessionManager.logout();
                 SceneManager.setSmallWindow();
                 SceneManager.navigateTo("login-view.fxml");
             }

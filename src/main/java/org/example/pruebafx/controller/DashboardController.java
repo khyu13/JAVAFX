@@ -7,9 +7,12 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import org.example.pruebafx.dao.CourtDAO;
+import org.example.pruebafx.dao.UserDAO;
 import org.example.pruebafx.model.Court;
-import org.example.pruebafx.util.InMemoryStore;
+import org.example.pruebafx.model.User;
 import org.example.pruebafx.util.SceneManager;
+import org.example.pruebafx.util.SessionManager;
 
 import java.net.URL;
 import java.util.List;
@@ -23,16 +26,31 @@ public class DashboardController implements Initializable {
     @FXML private TextField searchField;
     @FXML private DatePicker filterDate;
     @FXML private ComboBox<String> filterSport;
+    @FXML private Button btnAdmin;
+
+    private final CourtDAO courtDAO = new CourtDAO();
+    private final UserDAO userDAO = new UserDAO();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        userLabel.setText(InMemoryStore.getCurrentUser());
+        User user = SessionManager.getLoggedUser();
+        userLabel.setText(user != null ? user.getName() : "Usuario");
+        // Mostrar botón Admin solo si el usuario es ADMIN
+        if (user != null && !"ADMIN".equals(user.getRole())) {
+        }
+        // Ocultar botón Admin si no es ADMIN
+        if (user == null || !"ADMIN".equals(user.getRole())) {
+            btnAdmin.setVisible(false);
+            btnAdmin.setManaged(false);
+        }
 
         filterSport.getItems().add("Todos");
-        filterSport.getItems().addAll(InMemoryStore.getSports());
+        courtDAO.findAllSportNames().forEach(s -> filterSport.getItems().add(s));
         filterSport.setValue("Todos");
 
-        loadCourts(InMemoryStore.getCourts());
+        loadCourts(courtDAO.findAll());
+
+
     }
 
     private void loadCourts(List<Court> courts) {
@@ -48,7 +66,6 @@ public class DashboardController implements Initializable {
         card.setAlignment(Pos.TOP_CENTER);
         card.setPrefWidth(200);
 
-        // Imagen
         ImageView img = new ImageView();
         img.setFitWidth(190);
         img.setFitHeight(120);
@@ -56,18 +73,16 @@ public class DashboardController implements Initializable {
         try {
             img.setImage(new Image(Objects.requireNonNull(
                     getClass().getResourceAsStream(
-                            "/org/example/pruebafx/images/" + court.getImageFile()
-                    )
-            )));
+                            "/org/example/pruebafx/images/" + court.getImageFile()))));
         } catch (Exception e) { /* sin imagen */ }
 
-        Label name = new Label(court.getName());
+        Label name  = new Label(court.getName());
         name.getStyleClass().add("court-name");
 
         Label price = new Label(court.getPricePerHour() + "€/h");
         price.getStyleClass().add("court-price");
 
-        Label addr = new Label("📍 " + court.getAddress());
+        Label addr  = new Label("📍 " + court.getAddress());
         addr.getStyleClass().add("court-address");
         addr.setWrapText(true);
 
@@ -79,32 +94,35 @@ public class DashboardController implements Initializable {
         ImageView heartIcon = new ImageView();
         heartIcon.setFitWidth(20);
         heartIcon.setFitHeight(20);
-        heartIcon.setPreserveRatio(true);
 
         Runnable updateIcon = () -> {
+            User u = SessionManager.getLoggedUser();
+            boolean isFav = u != null && u.getFavoriteCourts().stream()
+                    .anyMatch(f -> f.getId() == court.getId());
             try {
-                String iconFile = InMemoryStore.isFavorite(court)
+                String icon = isFav
                         ? "/org/example/pruebafx/images/icon-heart-filled.png"
                         : "/org/example/pruebafx/images/icon-heart.png";
-                heartIcon.setImage(new Image(
-                        Objects.requireNonNull(
-                                getClass().getResourceAsStream(iconFile)
-                        )
-                ));
+                heartIcon.setImage(new Image(Objects.requireNonNull(
+                        getClass().getResourceAsStream(icon))));
             } catch (Exception ex) { /* sin imagen */ }
         };
-
         updateIcon.run();
 
         Button favBtn = new Button();
         favBtn.setGraphic(heartIcon);
         favBtn.getStyleClass().add("btn-fav");
         favBtn.setOnAction(e -> {
-            if (InMemoryStore.isFavorite(court)) {
-                InMemoryStore.removeFavorite(court);
+            User u = SessionManager.getLoggedUser();
+            if (u == null) return;
+            boolean isFav = u.getFavoriteCourts().stream()
+                    .anyMatch(f -> f.getId() == court.getId());
+            if (isFav) {
+                u.removeFavoriteCourt(court);
             } else {
-                InMemoryStore.addFavorite(court);
+                u.addFavoriteCourt(court);
             }
+            userDAO.update(u);
             updateIcon.run();
         });
 
@@ -113,9 +131,16 @@ public class DashboardController implements Initializable {
         favRow.setStyle("-fx-padding: 6 6 0 0;");
 
         card.getChildren().addAll(favRow, img, name, price, addr, badge);
-
         card.setOnMouseClicked(e -> {
-            InMemoryStore.setSelectedCourt(court);
+            if (!court.getStatus().equals("DISPONIBLE")) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Pista no disponible");
+                alert.setHeaderText(null);
+                alert.setContentText("Esta pista está " + court.getStatus() + " y no se puede reservar.");
+                alert.showAndWait();
+                return;
+            }
+            SessionManager.setSelectedCourt(court);
             SceneManager.navigateTo("reserve-view.fxml");
         });
 
@@ -130,7 +155,7 @@ public class DashboardController implements Initializable {
         };
     }
 
-    @FXML private void handleInicio()      { /* ya estamos aquí */ }
+    @FXML private void handleInicio()      { loadCourts(courtDAO.findAll()); }
     @FXML private void handlePistas()      { SceneManager.navigateTo("dashboard-view.fxml"); }
     @FXML private void handleMisReservas() { SceneManager.navigateTo("my-reservations-view.fxml"); }
     @FXML private void handleFavoritos()   { SceneManager.navigateTo("favorites-view.fxml"); }
@@ -142,17 +167,12 @@ public class DashboardController implements Initializable {
         String text  = searchField.getText().toLowerCase();
         String sport = filterSport.getValue();
 
-        List<Court> filtered = InMemoryStore.getCourts().stream()
-                .filter(c -> text.isEmpty() ||
-                        c.getName().toLowerCase().contains(text))
+        List<Court> filtered = courtDAO.findAll().stream()
+                .filter(c -> text.isEmpty() || c.getName().toLowerCase().contains(text))
                 .filter(c -> sport == null || sport.equals("Todos") ||
                         c.getSport().equalsIgnoreCase(sport))
                 .toList();
 
         loadCourts(filtered);
-    }
-
-    public void setUser(String username) {
-        if (userLabel != null) userLabel.setText(username);
     }
 }

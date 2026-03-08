@@ -2,7 +2,6 @@ package org.example.pruebafx.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import org.example.pruebafx.util.InMemoryStore;
 import org.example.pruebafx.util.SceneManager;
 
 public class ForgotPasswordController {
